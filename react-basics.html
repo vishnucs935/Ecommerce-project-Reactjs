@@ -36,41 +36,76 @@
         );
         }
 
-
-        function App(){
-          const chatMessages = [{
+        function ChatMessages(){
+          const array = React.useState([{
+          
             message:'hello chatbot',
-            sender: 'user'
+            sender: 'user',
+            id:'id1'
           },{
         message:"Hello! How can I help you?",
-        sender:"robot"},
+        sender:"robot",
+        id:'id2'
+    
+      },
         {
            message:"todays date",
-            sender:"user"
+            sender:"user",
+            id:'id3'
 
         },{
           message:"Today is July 1" ,
-          sender:"robot"
+          sender:"robot",
+          id:'id4'
 
-        }];
+        }]);
+        const chatMessages = array[0];
+        const setChatMessages = array[1];
 
-      const chatMessageComponents = chatMessages.map((chatMessage)=>{
+
+
+
+        function sendMessage(){
+          setChatMessages([
+            ...chatMessages,
+            {
+              message: 'test',
+              sender: 'user',
+              id : crypto.randomUUID()a
+            }
+          ]);
+            
+        }
+
+
+        return (
+          <>
+          <button onClick={sendMessage}>Send message</button>
+        {chatMessages.map((chatMessage)=>{
           return (
             <ChatMessage 
             message = {chatMessage.message}
             sender = {chatMessage.sender}
+            key={chatMessage.id}
             />
           );
-
-        })
-
-        return (
-        <>
-        {ChatInput()}
-        {chatMessageComponents}
-        </>
+        })}
+          </>
           );
         }
+
+        function App(){
+        return (
+        <>
+        <ChatInput />
+        <ChatMessages />
+ 
+
+
+      
+        </>
+      );
+      }
       const container = document.querySelector('.js-container');
       ReactDOM.createRoot(container).render(<App />);
  
