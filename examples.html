@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chatbot</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+
+    <script type="text/babel">
+      function App(){
+        return (
+        <>
+        <ProductDetails name="Cotton socks" Price="10.90" discountPrice="5.45" image="image copy 2.png"/>
+        <ProductDetails name="Tennis balls" Price="6.00"/>
+        <ProductDetails name="Plain T-shirt" Price="7.99"/>
+        </>
+        );
+      }
+
+      function ProductDetails({ name, Price, discountPrice, image}){
+        return (
+          <div>
+          <img src={image} width="150"/>
+          <p>{name}</p>
+          {discountPrice ? (
+            <>
+            <p><del>Price:${Price}</del></p>
+            <p>Discount Price:${discountPrice}</p>
+            </>
+
+          ):( 
+            <p>Price:${Price}</p>
+
+          )}
+          <button>Add to Cart</button>
+          </div>
+        );
+
+      }
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App  />);
+ 
+    
