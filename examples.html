@@ -1,52 +1,67 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Chatbot</title>
+    <title>React Basics</title>
   </head>
+  <style>
+    .main{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+
+    }
+  </style>
   <body>
     <div class="js-container"></div>
-    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
 
     <script src="https://unpkg.com/supersimpledev/react.js"></script>
     <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
 
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
-
-
     <script type="text/babel">
+      function App() {
+        const [count, setCount] = React.useState(0);
+        const buttonRef = React.useRef(null);
 
-      function App(){
-        const [inputText, setInputText] = React.useState('');
+        function increaseCount() {
+          setCount(count + 1);
+        }
         function reset(){
-          setInputText('');
+          setCount(0);
+        }
+        function autoClick(){
+          setInterval(()=>{
+            const buttonElem = buttonRef.current;
+            if(buttonElem){
+              buttonElem.click();
+            }
+          },1000)
         }
 
-        function saveInputText(event){
-          setInputText(event.target.value);
-
-        }
-        function Example(){
-          setInputText('vishnu');
-        }
-        
         return (
-          <>
-          <input 
-          onChange={saveInputText}
-          placeholder='Type a name here'
-          />
-          <button onClick={reset}>Reset</button>
-          <button onClick={Example}>Example</button>
-          <p>Hello {inputText}</p>
-
-          </>
+          <div className="main">
+          <button 
+          ref={buttonRef}
+          onClick={increaseCount}>
+            Clicked {count} {count === 1 ? 'time' : 'times'}
+          </button>
+          <button
+          onClick={reset}
+          >Reset</button>
+          <button 
+          onClick={autoClick}
+          
+          >
+          Auto Click  
+            </button>
+          </div>
+          
         );
       }
 
-
-
-
       const container = document.querySelector('.js-container');
-      ReactDOM.createRoot(container).render(<App  />);
- 
-    
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
