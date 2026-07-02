@@ -15,39 +15,37 @@
 
     <script type="text/babel">
 
-      function Counter({ count, setCount}){
+      function App(){
+        const [inputText, setInputText] = React.useState('');
+        function reset(){
+          setInputText('');
+        }
 
-      function button1(){
-        setCount(count+1);
+        function saveInputText(event){
+          setInputText(event.target.value);
 
-      }
+        }
+        function Example(){
+          setInputText('vishnu');
+        }
         
-
         return (
           <>
-          <button onClick={button1}>Clicked {count} {count===1 ? 'time' : 'times' }</button>
-       
+          <input 
+          onChange={saveInputText}
+          placeholder='Type a name here'
+          />
+          <button onClick={reset}>Reset</button>
+          <button onClick={Example}>Example</button>
+          <p>Hello {inputText}</p>
+
           </>
         );
       }
 
-      function App(){
-       const [ count, setCount] = React.useState(0);
-       function reset(){
-        setCount(0);
-       }
-       return ( <>
-        <Counter 
-        count = {count}
-        setCount = {setCount}
-        />
-        <Counter
-        count={count}
-        setCount={setCount}
-        />
-        <button onClick={reset}>Reset</button>
-        </>
-      );}
+
+
+
       const container = document.querySelector('.js-container');
       ReactDOM.createRoot(container).render(<App  />);
  
