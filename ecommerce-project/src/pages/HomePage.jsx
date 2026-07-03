@@ -1,34 +1,27 @@
 import axios from 'axios';
 import { Header } from '../components/Header';
 
-import {useEffect, useState} from 'react';
+import { useEffect, useState } from 'react';
 import './HomePage.css'
 
 
-export function HomePage() {
+export function HomePage({ cart }) {
   const [products, setProducts] = useState([]);
-  const [cart, setCart] = useState([])
+  useEffect(() => {
+    axios.get('/api/products')
+      .then((response) => {
+        setProducts(response.data);
+      });
 
-  useEffect(()=>{
-  axios.get('/api/products')
-  .then((response)=>{
-   setProducts(response.data);
- 
-   });
-   axios.get('/api/cart-items ')
-   .then((response)=>{
-    setCart(response.data);
+  }, []);
 
-   })
-    },[]);
 
- 
-    return (
+  return (
     <>
       <title>Ecommerce Project</title>
       <link rel="icon" type="image/png" href="home-favicon.png" />
 
-      <Header cart={cart}/>
+      <Header cart={cart} />
 
 
       <div className="home-page">
@@ -47,14 +40,14 @@ export function HomePage() {
 
                 <div className="product-rating-container">
                   <img className="product-rating-stars"
-                    src={`images/ratings/rating-${product.rating.stars * 10}.png`}/>
+                    src={`images/ratings/rating-${product.rating.stars * 10}.png`} />
                   <div className="product-rating-count link-primary">
                     {product.rating.count}
                   </div>
                 </div>
 
                 <div className="product-price">
-                  ${(product.priceCents /100).toFixed(2)}
+                  ${(product.priceCents / 100).toFixed(2)}
                 </div>
 
                 <div className="product-quantity-container">
