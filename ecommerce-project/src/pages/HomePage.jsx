@@ -4,7 +4,13 @@ import './HomePage.css'
 
 
 export function HomePage() {
-  return (
+  fetch('http://localhost:3000/api/products')
+  .then((response)=>{
+   return  response.json();
+  }).then((data)=>{
+      console.log(data);
+  });
+    return (
     <>
       <title>Ecommerce Project</title>
       <link rel="icon" type="image/png" href="home-favicon.png" />
