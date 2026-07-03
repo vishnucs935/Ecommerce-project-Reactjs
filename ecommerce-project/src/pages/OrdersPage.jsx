@@ -4,6 +4,7 @@ import {Header} from '../components/Header';
   return (
     <>
      <title>Orders</title>
+     <link rel="icon" type="image/png" href="orders-favicon.png"/>
      <Header />
       <div className="header">
         <div className="left-section">
