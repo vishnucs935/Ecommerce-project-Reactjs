@@ -16,17 +16,24 @@ export function CheckoutPage({ cart, loadCart }) {
   const navigate = useNavigate();
 
   useEffect(() => {
-     axios
-      .get('/api/delivery-options?expand=estimatedDeliveryTime')
-      .then((response) => {
-        setDeliveryOptions(response.data);
-      });
+    const fetchCheckoutData =async ()=>{
+      const response = await  axios.get('/api/delivery-options?expand=estimatedDeliveryTime');
+      setDeliveryOptions(response.data);
+    };
+    fetchCheckoutData();
+  },[])
 
-    axios.get('/api/payment-summary')
-      .then((response) => {
+
+    useEffect(()=>{
+      const fetchpayment = async ()=>{
+        const response = await axios.get('/api/payment-summary');
         setPaymentSummary(response.data);
-      });
-  }, [cart]);
+      };
+      fetchpayment();
+      
+    },[cart])
+
+
 
   return (
     <>
