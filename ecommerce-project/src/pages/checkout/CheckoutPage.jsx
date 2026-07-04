@@ -1,5 +1,7 @@
 import axios from 'axios';
 import { useState, useEffect } from 'react';
+import {useNavigate} from 'react-router';
+
 
 import {OrderSummary} from './OrderSummary';
 
@@ -10,6 +12,8 @@ import './CheckoutPage.css';
 export function CheckoutPage({ cart, loadCart }) {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
   const [paymentSummary, setPaymentSummary] = useState(null);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
      axios
@@ -38,12 +42,13 @@ export function CheckoutPage({ cart, loadCart }) {
           <OrderSummary cart={cart} deliveryOptions={deliveryOptions} loadCart={loadCart}/>
 
 
-          {paymentSummary && (
+        {paymentSummary && (
             <div className="payment-summary">
               <div className="payment-summary-title">
                 Payment Summary
               </div>
 
+               
               <div className="payment-summary-row">
                 <div>Items ({paymentSummary.totalItems}):</div>
                 <div className="payment-summary-money">
@@ -79,9 +84,17 @@ export function CheckoutPage({ cart, loadCart }) {
                 </div>
               </div>
 
-              <button className="place-order-button button-primary">
+              <button className="place-order-button button-primary"
+              onClick={
+               async ()=>{
+                await axios.post('/api/orders');
+                await loadCart();
+                navigate('/orders')
+                }
+              }>
                 Place your order
               </button>
+            
             </div>
           )}
 
