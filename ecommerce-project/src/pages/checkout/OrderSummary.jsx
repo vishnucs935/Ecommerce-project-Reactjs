@@ -1,6 +1,7 @@
 import dayjs from 'dayjs';
 import axios from 'axios';
 import {formatMoney} from '../../utils/money';
+import {CartItemDetails} from './CartItemDetails';
 
 
 export function OrderSummary({cart, deliveryOptions, loadCart}){
@@ -12,11 +13,7 @@ export function OrderSummary({cart, deliveryOptions, loadCart}){
                       return deliveryOption.id === cartItem.deliveryOptionId;
                     }
                   );
-                  const deleteCartItem = async ()=>{
-                    await axios.delete(`/api/cart-items/${cartItem.productId}`);
-                    await loadCart();
-                  };
-    
+
                   return (
                     <div
                       key={cartItem.productId}
@@ -30,37 +27,9 @@ export function OrderSummary({cart, deliveryOptions, loadCart}){
                       </div>
     
                       <div className="cart-item-details-grid">
-                        <img
-                          className="product-image"
-                          src={cartItem.product.image}
-                        />
-    
-                        <div className="cart-item-details">
-                          <div className="product-name">
-                            {cartItem.product.name}
-                          </div>
-    
-                          <div className="product-price">
-                            {formatMoney(cartItem.product.priceCents)}
-                          </div>
-    
-                          <div className="product-quantity">
-                            <span>
-                              Quantity:{' '}
-                              <span className="quantity-label">2</span>
-                            </span>
-    
-                            <span className="update-quantity-link link-primary">
-                              Update
-                            </span>
-    
-                            <span className="delete-quantity-link link-primary"
-                            onClick={deleteCartItem}>
-                              Delete
-                            </span>
-                          </div>
-                        </div>
-    
+
+                        <CartItemDetails cartItem={cartItem} loadCart={loadCart}/>
+
                         <div className="delivery-options">
                           <div className="delivery-options-title">
                             Choose a delivery option:
