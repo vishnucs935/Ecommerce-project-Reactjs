@@ -1,6 +1,8 @@
 import dayjs from 'dayjs';
 import {formatMoney} from '../../utils/money';
-export function OrderSummary({cart, deliveryOptions}){
+import axios from 'axios';
+
+export function OrderSummary({cart, deliveryOptions, loadCart}){
   return (
               <div className="order-summary">
                 {deliveryOptions.length > 0 && cart.map((cartItem) => {
@@ -65,11 +67,19 @@ export function OrderSummary({cart, deliveryOptions}){
                               priceString =
                                 `${formatMoney(deliveryOption.priceCents)}-Shipping`;
                             }
+
+                            const updateDeliveryOption = async ()=>{
+                              await axios.put(`/api/cart-items/${cartItem.productId}`,{
+                                deliveryOptionId: deliveryOption.id
+                              });
+                              await loadCart();
+                            }
     
                             return (
                               <div
                                 key={deliveryOption.id}
                                 className="delivery-option"
+                                onClick={updateDeliveryOption}
                               >
                                 <input
                                   type="radio"
