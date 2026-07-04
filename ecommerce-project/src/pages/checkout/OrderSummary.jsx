@@ -1,6 +1,7 @@
 import dayjs from 'dayjs';
-import {formatMoney} from '../../utils/money';
 import axios from 'axios';
+import {formatMoney} from '../../utils/money';
+
 
 export function OrderSummary({cart, deliveryOptions, loadCart}){
   return (
@@ -11,6 +12,10 @@ export function OrderSummary({cart, deliveryOptions, loadCart}){
                       return deliveryOption.id === cartItem.deliveryOptionId;
                     }
                   );
+                  const deleteCartItem = async ()=>{
+                    await axios.delete(`/api/cart-items/${cartItem.productId}`);
+                    await loadCart();
+                  };
     
                   return (
                     <div
@@ -49,7 +54,8 @@ export function OrderSummary({cart, deliveryOptions, loadCart}){
                               Update
                             </span>
     
-                            <span className="delete-quantity-link link-primary">
+                            <span className="delete-quantity-link link-primary"
+                            onClick={deleteCartItem}>
                               Delete
                             </span>
                           </div>
